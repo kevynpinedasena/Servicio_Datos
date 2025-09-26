@@ -1,0 +1,17 @@
+{
+  "name": "visual-client",
+  "version": "1.0.0",
+  "description": "A visual client for consuming the API defined in Api.py",
+  "main": "public/scripts/app.js",
+  "scripts": {
+    "start": "live-server public"
+  },
+  "dependencies": {
+    "axios": "^0.21.1"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.1"
+  },
+  "author": "Your Name",
+  "license": "MIT"
+}

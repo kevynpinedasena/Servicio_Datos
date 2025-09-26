@@ -1,0 +1,26 @@
+{
+  "origen": {
+    "server": "titan",
+    "database": "PRODUCTOSGLORIA_STD",
+    "username": "cli-db.gloria",
+    "password": "gl0riA+15",
+    "driver": "ODBC Driver 17 for SQL Server"
+  },
+  "destino": {
+    "server": "10.200.220.71,1434",
+    "database": "CW_20_DEV",
+    "username": "db.kevyn.pineda",
+    "password": "wAk3Z3AbC6YV",
+    "driver": "ODBC Driver 17 for SQL Server"
+  },
+  "query": "SELECT gc.codigo as code, gc.descripcion as name, TRIM(gxc.canal) AS parent, 'grupo' as type, 1091 as business_unit FROM GrupoClientes gc LEFT JOIN GruposXCanal gxc ON gc.codigo = gxc.grupo",
+  "dest_table": "reasons",
+  "fields_query": [
+    "code", "name", "parent", "type", "business_unit"
+  ],
+  "fields_insert": [
+    "code", "name", "parent", "type", "business_unit"
+  ]
+}
+
+http://127.0.0.1:8000/docs

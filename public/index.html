@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Datos</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <span>🔗</span>
+                <h2>Gestion Datos</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="#">Guardar Datos</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <section class="form-section">
+                <h2>Administrador de Gestion de Datos</h2>
+                <form id="dataForm" autocomplete="off">
+                    <div class="flex-row">
+                        <fieldset class="card">
+                            <legend>Origen</legend>
+                            <label for="origenServer">Server</label>
+                            <input type="text" id="origenServer" required>
+                            <label for="origenDatabase">Database</label>
+                            <input type="text" id="origenDatabase" required>
+                            <label for="origenUsername">Username</label>
+                            <input type="text" id="origenUsername" required>
+                            <label for="origenPassword">Password</label>
+                            <input type="password" id="origenPassword" required>
+                        </fieldset>
+                        <fieldset class="card">
+                            <legend>Destino</legend>
+                            <label for="destinoServer">Server</label>
+                            <input type="text" id="destinoServer" required>
+                            <label for="destinoDatabase">Database</label>
+                            <input type="text" id="destinoDatabase" required>
+                            <label for="destinoUsername">Username</label>
+                            <input type="text" id="destinoUsername" required>
+                            <label for="destinoPassword">Password</label>
+                            <input type="password" id="destinoPassword" required>
+                        </fieldset>
+                    </div>
+                    <fieldset class="card">
+                        <legend>Datos</legend>
+                        <label for="query">Query</label>
+                        <textarea id="query" rows="3" required></textarea>
+                        <label for="destTable">Destination Table</label>
+                        <input type="text" id="destTable" required>
+                        
+                        <label for="fieldsQuery">Campos de la Query (separados por coma)</label>
+                        <input type="text" id="fieldsQuery" placeholder="code, name, parent, type, business_unit" required>
+
+                        <label for="fieldsInsert">Campos de Inserción (separados por coma)</label>
+                        <input type="text" id="fieldsInsert" placeholder="code, name, parent, type, business_unit" required>
+                    </fieldset>
+                    <button type="submit" class="primary-btn" disabled>Insert Data</button>
+                </form>
+                <div id="loader" style="display:none;text-align:center;margin:20px 0;">
+                    <span class="loader-spinner"></span>
+                    <span style="margin-left:10px;">Cargando...</span>
+                </div>
+                <div id="result"></div>
+            </section>
+        </main>
+    </div>
+    <!-- Modal para mostrar mensajes -->
+    <div id="resultModal" class="modal" style="display:none;">
+      <div class="modal-content">
+        <span id="closeModal" class="close">&times;</span>
+        <div id="modalMessage"></div>
+      </div>
+    </div>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
